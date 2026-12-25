@@ -279,6 +279,10 @@ class PointerVerbs(unittest.TestCase):
         return agent_drift.resolve(span, FIXTURE, FIXTURE,
                                    agent_drift.build_fs_index(FIXTURE))[0]
 
+    def test_absolute_template_is_external_and_relative_glob_still_matches(self):
+        self.assertEqual(self._verdict("/opt/service/logs/*.md"), "external")
+        self.assertEqual(self._verdict("docs/*.md"), "ok")
+
     def test_bare_path_and_verb_prefixed_path_agree(self):
         bare = self._verdict("docs/architecture.md")
         self.assertEqual(bare, "ok")

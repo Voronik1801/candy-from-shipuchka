@@ -308,6 +308,8 @@ def resolve(cand: str, owner_dir: Path, root: Path,
 
     if is_template(s):
         pat = template_to_glob(s)
+        if Path(pat).is_absolute():
+            return "external", "absolute_template"
         for base in (owner_dir, root):
             try:
                 if any(base.glob(pat)):
